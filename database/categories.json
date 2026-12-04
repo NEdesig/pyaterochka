@@ -1,0 +1,72 @@
+[
+  {
+    "id": "fruits_vegetables",
+    "name": "Овощи и фрукты",
+    "icon": "🥑"
+  },
+  {
+    "id": "dairy",
+    "name": "Молочные продукты",
+    "icon": "🥛"
+  },
+  {
+    "id": "meat_fish",
+    "name": "Мясо и рыба",
+    "icon": "🥩"
+  },
+  {
+    "id": "bakery",
+    "name": "Хлеб и выпечка",
+    "icon": "🍞"
+  },
+  {
+    "id": "grocery",
+    "name": "Бакалея",
+    "icon": "🌾"
+  },
+  {
+    "id": "drinks",
+    "name": "Напитки",
+    "icon": "🥤"
+  },
+  {
+    "id": "sweets",
+    "name": "Сладости",
+    "icon": "🍫"
+  },
+  {
+    "id": "frozen",
+    "name": "Замороженные продукты",
+    "icon": "🧊"
+  },
+  {
+    "id": "sauces",
+    "name": "Соусы и специи",
+    "icon": "🥫"
+  },
+  {
+    "id": "household",
+    "name": "Товары для дома",
+    "icon": "🧹"
+  },
+  {
+    "id": "personal_care",
+    "name": "Красота и гигиена",
+    "icon": "🧴"
+  },
+  {
+    "id": "baby",
+    "name": "Детские товары",
+    "icon": "🍼"
+  },
+  {
+    "id": "pet",
+    "name": "Товары для животных",
+    "icon": "🐶"
+  },
+  {
+    "id": "ready_meals",
+    "name": "Готовая еда",
+    "icon": "🍱"
+  }
+]
