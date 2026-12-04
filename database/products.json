@@ -1,0 +1,122 @@
+[
+  {
+    "id": "p001",
+    "name": "Лайм Global Village, 150 г",
+    "brand": "Global Village",
+    "category": "Овощи и фрукты",
+    "price": 99.99,
+    "old_price": 129.99,
+    "barcode": null,
+    "image": null,
+    "discount": 23,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p002",
+    "name": "Яблоки Джерамин, 4 шт",
+    "brand": null,
+    "category": "Овощи и фрукты",
+    "price": 109.99,
+    "old_price": 124.99,
+    "barcode": null,
+    "image": null,
+    "discount": 12,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p003",
+    "name": "Яблоки Крипс Пинк, 4 шт",
+    "brand": null,
+    "category": "Овощи и фрукты",
+    "price": 109.99,
+    "old_price": 124.99,
+    "barcode": null,
+    "image": null,
+    "discount": 12,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p004",
+    "name": "Лимон Global Village, 2 шт",
+    "brand": "Global Village",
+    "category": "Овощи и фрукты",
+    "price": 119.99,
+    "old_price": 139.99,
+    "barcode": null,
+    "image": null,
+    "discount": 14,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p005",
+    "name": "Молочный коктейль Чудо Клубника 2%, 210 г",
+    "brand": "Чудо",
+    "category": "Молочные продукты",
+    "price": 44.99,
+    "old_price": 62.99,
+    "barcode": null,
+    "image": null,
+    "discount": 28,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p006",
+    "name": "Сгущенное молоко Станция Молочная 360 г",
+    "brand": "Станция Молочная",
+    "category": "Молочные продукты",
+    "price": 144.99,
+    "old_price": 204.79,
+    "barcode": null,
+    "image": null,
+    "discount": 29,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p007",
+    "name": "Масло Очень Важная Корова 72,5%, 170 г",
+    "brand": "Очень Важная Корова",
+    "category": "Молочные продукты",
+    "price": 189.99,
+    "old_price": 230.99,
+    "barcode": null,
+    "image": null,
+    "discount": 17,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p008",
+    "name": "Масло Очень Важная Корова 82,5%, 180 г",
+    "brand": "Очень Важная Корова",
+    "category": "Молочные продукты",
+    "price": 219.99,
+    "old_price": 262.49,
+    "barcode": null,
+    "image": null,
+    "discount": 16,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p009",
+    "name": "Майонез Махеевъ Провансаль 50,5%, 190 г",
+    "brand": "Махеевъ",
+    "category": "Соусы",
+    "price": 59.99,
+    "old_price": 83.99,
+    "barcode": null,
+    "image": null,
+    "discount": 28,
+    "region": "Набережные Челны"
+  },
+  {
+    "id": "p010",
+    "name": "Майонез Ряба Провансаль Оливковый 67%, 630 г",
+    "brand": "Ряба",
+    "category": "Соусы",
+    "price": 159.99,
+    "old_price": 239.99,
+    "barcode": null,
+    "image": null,
+    "discount": 33,
+    "region": "Набережные Челны"
+  }
+]
