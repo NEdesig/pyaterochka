@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Пятёрочка — Каталог товаров</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        header {
+            background: #e31837;
+            color: white;
+            padding: 22px 18px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        header p {
+            margin: 7px 0 0;
+            opacity: .9;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            background: white;
+        }
+
+        .search:focus {
+            border-color: #e31837;
+        }
+
+        h2 {
+            margin-top: 25px;
+            font-size: 20px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            padding: 5px 0 12px;
+        }
+
+        .category {
+            flex-shrink: 0;
+            padding: 11px 15px;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .category.active {
+            background: #e31837;
+            color: white;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 14px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 14px;
+            min-width: 0;
+        }
+
+        .product-image {
+            height: 125px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f7f7f7;
+            border-radius: 10px;
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            min-height: 42px;
+            line-height: 1.4;
+        }
+
+        .brand {
+            color: #888;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .price {
+            color: #e31837;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .discount {
+            display: inline-block;
+            margin-top: 9px;
+            background: #fff0f0;
+            color: #e31837;
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: #888;
+            padding: 30px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 480px) {
+            main {
+                padding: 14px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .product {
+                padding: 10px;
+            }
+
+            .product-image {
+                height: 105px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Пятёрочка</h1>
+    <p>Каталог товаров · Набережные Челны</p>
+</header>
+
+<main>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Найти товар..."
+    >
+
+    <h2>Категории</h2>
+
+    <div class="categories" id="categories">
+        <button class="category active" data-category="all">
+            Все
+        </button>
+    </div>
+
+    <h2>Каталог товаров</h2>
+
+    <p id="count">Загрузка...</p>
+
+    <div class="products" id="products"></div>
+
+</main>
+
+<footer>
+    Учебный проект. Неофициальный каталог.
+    Цены могут отличаться в магазинах.
+</footer>
+
+<script type="module">
+
+    import { Database } from "./js/database.js";
+
+    const productsContainer =
+        document.getElementById("products");
+
+    const categoriesContainer =
+        document.getElementById("categories");
+
+    const searchInput =
+        document.getElementById("search");
+
+    const countElement =
+        document.getElementById("count");
+
+    let allProducts = [];
+    let allCategories = [];
+    let selectedCategory = "all";
+
+    function formatPrice(price) {
+        return Number(price).toFixed(2).replace(".", ",") + " ₽";
+    }
+
+    function renderProducts(products) {
+
+        countElement.textContent =
+            `Найдено товаров: ${products.length}`;
+
+        if (!products.length) {
+            productsContainer.innerHTML =
+                '<p class="empty">Товары не найдены</p>';
+            return;
+        }
+
+        productsContainer.innerHTML = products.map(product => `
+
+            <article class="product">
+
+                <div class="product-image">
+                    🛒
+                </div>
+
+                <div class="product-name">
+                    ${product.name}
+                </div>
+
+                <div class="brand">
+                    ${product.brand || "Бренд не указан"}
+                </div>
+
+                <div class="price">
+                    ${formatPrice(product.price)}
+
+                    ${product.old_price ? `
+                        <span class="old-price">
+                            ${formatPrice(product.old_price)}
+                        </span>
+                    ` : ""}
+                </div>
+
+                ${product.discount ? `
+                    <div class="discount">
+                        Скидка ${product.discount}%
+                    </div>
+                ` : ""}
+
+            </article>
+
+        `).join("");
+    }
+
+    function renderCategories() {
+
+        categoriesContainer.innerHTML = `
+            <button class="category active" data-category="all">
+                Все
+            </button>
+        `;
+
+        allCategories.forEach(category => {
+
+            const button = document.createElement("button");
+
+            button.className = "category";
+            button.dataset.category = category.name;
+            button.textContent =
+                `${category.icon} ${category.name}`;
+
+            categoriesContainer.appendChild(button);
+
+        });
+    }
+
+    function filterProducts() {
+
+        const query =
+            searchInput.value.trim().toLowerCase();
+
+        let filtered = allProducts.filter(product => {
+
+            const matchesSearch =
+                product.name.toLowerCase().includes(query) ||
+                (product.brand || "").toLowerCase().includes(query) ||
+                String(product.barcode || "").includes(query);
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                product.category === selectedCategory;
+
+            return matchesSearch && matchesCategory;
+
+        });
+
+        renderProducts(filtered);
+    }
+
+    categoriesContainer.addEventListener("click", event => {
+
+        const button = event.target.closest(".category");
+
+        if (!button) return;
+
+        selectedCategory = button.dataset.category;
+
+        document.querySelectorAll(".category").forEach(item => {
+            item.classList.toggle("active", item === button);
+        });
+
+        filterProducts();
+
+    });
+
+    searchInput.addEventListener("input", filterProducts);
+
+    async function init() {
+
+        try {
+
+            allProducts = await Database.getProducts();
+            allCategories = await Database.getCategories();
+
+            renderCategories();
+            renderProducts(allProducts);
+
+        } catch (error) {
+
+            countElement.textContent =
+                "Ошибка загрузки каталога";
+
+            console.error(error);
+
+        }
+
+    }
+
+    init();
+
+</script>
+
+</body>
+</html>
