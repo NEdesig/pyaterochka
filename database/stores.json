@@ -1,0 +1,13 @@
+[
+  {
+    "id": "nch_001",
+    "name": "Пятёрочка",
+    "city": "Набережные Челны",
+    "region": "Республика Татарстан",
+    "country": "Россия",
+    "address": null,
+    "latitude": null,
+    "longitude": null,
+    "active": true
+  }
+]
